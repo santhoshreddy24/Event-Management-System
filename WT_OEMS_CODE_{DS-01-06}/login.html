@@ -1,0 +1,384 @@
+<?php
+session_start();
+if (isset($_SESSION['user_id'])) {
+    // If already logged in, redirect to appropriate dashboard
+    header("Location: " . ($_SESSION['user_type'] === 'user' ? 'rough.html' : 'partner_dashboard.html'));
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - The SNM-EventConnect</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-image: url(event.jpeg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            background: #e9ecef;
+            border-radius: 5px 5px 0 0;
+            transition: background 0.3s;
+        }
+        .tab.active {
+            background: #007bff;
+            color: white;
+        }
+        .tab:hover {
+            background: #0056b3;
+            color: white;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .phone-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .phone-group select {
+            width: 30%;
+        }
+        .phone-group input {
+            width: 70%;
+        }
+        .password-input-group {
+            position: relative;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 10px;
+            top: 70%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            fill: #666;
+            width: 24px;
+            height: 24px;
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .form-options a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+        .login-btn, .register-btn, .reset-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #007bff;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .login-btn:hover, .register-btn:hover, .reset-btn:hover {
+            background: #0056b3;
+        }
+        .or-divider {
+            text-align: center;
+            margin: 1rem 0;
+            color: #666;
+            position: relative;
+        }
+        .or-divider::before, .or-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #ced4da;
+        }
+        .or-divider::before {
+            left: 0;
+        }
+        .or-divider::after {
+            right: 0;
+        }
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .social-icon-container {
+            cursor: pointer;
+        }
+        .social-icon-container img {
+            width: 24px;
+            height: 24px;
+        }
+        .meta-row {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .meta-row span {
+            color: #007bff;
+            cursor: pointer;
+        }
+        .meta-row span:hover {
+            text-decoration: underline;
+        }
+        .hidden {
+            display: none;
+        }
+        .password-instructions {
+            display: none;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        .is-invalid {
+            border-color: #dc3545;
+        }
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+        .is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <h2>Login to SNM-EventConnect</h2>
+        <div class="tabs">
+            <div id="tab-user" class="tab active" onclick="switchForm('user', 'login')">User</div>
+            <div id="tab-partner" class="tab" onclick="switchForm('partner', 'login')">Partner</div>
+        </div>
+
+        <!-- User Login -->
+        <form id="user-login-form" onsubmit="handleFormSubmit(event, 'user', 'login')">
+            <div class="input-group">
+                <label for="user-email">Email</label>
+                <input type="email" id="user-email" placeholder="Enter your email" required>
+                <div class="invalid-feedback" id="user-email-error"></div>
+            </div>
+            <div class="input-group password-input-group">
+                <label for="user-password">Password</label>
+                <input type="password" id="user-password" placeholder="Enter your password" required>
+                <svg class="eye-icon" onclick="togglePassword('user-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="invalid-feedback" id="user-password-error"></div>
+            </div>
+            <div class="form-options">
+                <label><input type="checkbox" id="user-remember-me"> Remember me</label>
+                <a href="#" onclick="showForgotPasswordForm('user')">Forgot Password</a>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+            <div class="meta-row">Don't have an account? <span onclick="switchForm('user', 'register')">Register</span></div>
+        </form>
+
+        <!-- User Register -->
+        <form id="user-register-form" class="hidden" onsubmit="handleFormSubmit(event, 'user', 'register')">
+            <div class="input-group">
+                <label for="user-reg-name">Name</label>
+                <input type="text" id="user-reg-name" placeholder="Enter your name" required>
+                <div class="invalid-feedback" id="user-reg-name-error"></div>
+            </div>
+            <div class="input-group">
+                <label for="user-reg-username">Username</label>
+                <input type="text" id="user-reg-username" placeholder="Enter your username" required>
+                <div class="invalid-feedback" id="user-reg-username-error"></div>
+            </div>
+            <div class="input-group">
+                <label for="user-reg-email">Email</label>
+                <input type="email" id="user-reg-email" placeholder="Enter your email" required>
+                <div class="invalid-feedback" id="user-reg-email-error"></div>
+            </div>
+            <div class="input-group phone-group">
+                <label for="user-reg-phone-number">Phone Number</label>
+                <select id="user-reg-phone-code"></select>
+                <input type="tel" id="user-reg-phone-number" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+                <div class="invalid-feedback" id="user-reg-phone-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="user-reg-password">New Password</label>
+                <input type="password" id="user-reg-password" placeholder="Enter your password" required onfocus="showPasswordInstructions('user-reg-password')" onblur="hidePasswordInstructions('user-reg-password')" oninput="updatePasswordInstructions('user-reg-password')">
+                <svg class="eye-icon" onclick="togglePassword('user-reg-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="user-reg-password-instructions"></div>
+                <div class="invalid-feedback" id="user-reg-password-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="user-reg-confirm-password">Confirm Password</label>
+                <input type="password" id="user-reg-confirm-password" placeholder="Confirm your password" required onfocus="showPasswordInstructions('user-reg-confirm-password')" onblur="hidePasswordInstructions('user-reg-confirm-password')" oninput="updatePasswordInstructions('user-reg-confirm-password')">
+                <svg class="eye-icon" onclick="togglePassword('user-reg-confirm-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="user-reg-confirm-password-instructions"></div>
+                <div class="invalid-feedback" id="user-reg-confirm-password-error"></div>
+            </div>
+            <button type="submit" class="register-btn">Register</button>
+            <div class="meta-row">Already have an account? <span onclick="switchForm('user', 'login')">Login</span></div>
+        </form>
+
+        <!-- Reset User Password -->
+        <form id="user-forgot-password-form" class="hidden" onsubmit="handleResetSubmit(event, 'user')">
+            <div class="input-group">
+                <label for="user-reset-email">Email</label>
+                <input type="email" id="user-reset-email" placeholder="Enter your email" required>
+                <div class="invalid-feedback" id="user-reset-email-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="user-reset-password">New Password</label>
+                <input type="password" id="user-reset-password" placeholder="Enter new password" required onfocus="showPasswordInstructions('user-reset-password')" onblur="hidePasswordInstructions('user-reset-password')" oninput="updatePasswordInstructions('user-reset-password')">
+                <svg class="eye-icon" onclick="togglePassword('user-reset-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="user-reset-password-instructions"></div>
+                <div class="invalid-feedback" id="user-reset-password-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="user-reset-confirm-password">Confirm Password</label>
+                <input type="password" id="user-reset-confirm-password" placeholder="Confirm new password" required onfocus="showPasswordInstructions('user-reset-confirm-password')" onblur="hidePasswordInstructions('user-reset-confirm-password')" oninput="updatePasswordInstructions('user-reset-confirm-password')">
+                <svg class="eye-icon" onclick="togglePassword('user-reset-confirm-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="user-reset-confirm-password-instructions"></div>
+                <div class="invalid-feedback" id="user-reset-confirm-password-error"></div>
+            </div>
+            <button type="submit" class="reset-btn">Reset Password</button>
+            <div class="meta-row">Back to <span onclick="switchForm('user', 'login')">login</span></div>
+        </form>
+
+        <!-- Partner Login -->
+        <form id="partner-login-form" class="hidden" onsubmit="handleFormSubmit(event, 'partner', 'login')">
+            <div class="input-group">
+                <label for="partner-email">Email</label>
+                <input type="email" id="partner-email" placeholder="Enter your email" required>
+                <div class="invalid-feedback" id="partner-email-error"></div>
+            </div>
+            <div class="input-group password-input-group">
+                <label for="partner-password">Password</label>
+                <input type="password" id="partner-password" placeholder="Enter your password" required>
+                <svg class="eye-icon" onclick="togglePassword('partner-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="invalid-feedback" id="partner-password-error"></div>
+            </div>
+            <div class="form-options">
+                <label><input type="checkbox" id="partner-remember-me"> Remember me</label>
+                <a href="#" onclick="showForgotPasswordForm('partner')">Forgot Password</a>
+            </div>
+            <button type="submit" class="login-btn">Login as Partner</button>
+            <div class="meta-row">Don't have an account? <span onclick="switchForm('partner', 'register')">Register</span></div>
+        </form>
+
+        <!-- Partner Register -->
+        <form id="partner-register-form" class="hidden" onsubmit="handleFormSubmit(event, 'partner', 'register')">
+            <div class="input-group">
+                <label for="partner-reg-name">Name</label>
+                <input type="text" id="partner-reg-name" placeholder="Enter your name" required>
+                <div class="invalid-feedback" id="partner-reg-name-error"></div>
+            </div>
+            <div class="input-group">
+                <label for="partner-reg-username">Username</label>
+                <input type="text" id="partner-reg-username" placeholder="Enter your username" required>
+                <div class="invalid-feedback" id="partner-reg-username-error"></div>
+            </div>
+            <div class="input-group">
+                <label for="partner-reg-email">Email</label>
+                <input type="email" id="partner-reg-email" placeholder="Enter your email" required>
+                <div class="invalid-feedback" id="partner-reg-email-error"></div>
+            </div>
+            <div class="input-group phone-group">
+                <label for="partner-reg-phone-number">Phone Number</label>
+                <select id="partner-reg-phone-code"></select>
+                <input type="tel" id="partner-reg-phone-number" placeholder="Enter your phone number" pattern="[0-9]{10}" required>
+                <div class="invalid-feedback" id="partner-reg-phone-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="partner-reg-password">New Password</label>
+                <input type="password" id="partner-reg-password" placeholder="Enter your password" required onfocus="showPasswordInstructions('partner-reg-password')" onblur="hidePasswordInstructions('partner-reg-password')" oninput="updatePasswordInstructions('partner-reg-password')">
+                <svg class="eye-icon" onclick="togglePassword('partner-reg-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="partner-reg-password-instructions"></div>
+                <div class="invalid-feedback" id="partner-reg-password-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="partner-reg-confirm-password">Confirm Password</label>
+                <input type="password" id="partner-reg-confirm-password" placeholder="Confirm your password" required onfocus="showPasswordInstructions('partner-reg-confirm-password')" onblur="hidePasswordInstructions('partner-reg-confirm-password')" oninput="updatePasswordInstructions('partner-reg-confirm-password')">
+                <svg class="eye-icon" onclick="togglePassword('partner-reg-confirm-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="partner-reg-confirm-password-instructions"></div>
+                <div class="invalid-feedback" id="partner-reg-confirm-password-error"></div>
+            </div>
+            <button type="submit" class="register-btn">Register as Partner</button>
+            <div class="meta-row">Already have an account? <span onclick="switchForm('partner', 'login')">Login</span></div>
+        </form>
+
+        <!-- Reset Partner Password -->
+        <form id="partner-forgot-password-form" class="hidden" onsubmit="handleResetSubmit(event, 'partner')">
+            <div class="input-group">
+                <label for="partner-reset-email">Email</label>
+                <input type="email" id="partner-reset-email" placeholder="Enter your email" required>
+                <div class="invalid-feedback" id="partner-reset-email-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="partner-reset-password">New Password</label>
+                <input type="password" id="partner-reset-password" placeholder="Enter new password" required onfocus="showPasswordInstructions('partner-reset-password')" onblur="hidePasswordInstructions('partner-reset-password')" oninput="updatePasswordInstructions('partner-reset-password')">
+                <svg class="eye-icon" onclick="togglePassword('partner-reset-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="partner-reset-password-instructions"></div>
+                <div class="invalid-feedback" id="partner-reset-password-error"></div>
+            </div>
+            <div class="input-group password-input-group password-instructions-container">
+                <label for="partner-reset-confirm-password">Confirm Password</label>
+                <input type="password" id="partner-reset-confirm-password" placeholder="Confirm new password" required onfocus="showPasswordInstructions('partner-reset-confirm-password')" onblur="hidePasswordInstructions('partner-reset-confirm-password')" oninput="updatePasswordInstructions('partner-reset-confirm-password')">
+                <svg class="eye-icon" onclick="togglePassword('partner-reset-confirm-password')" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                <div class="password-instructions" id="partner-reset-confirm-password-instructions"></div>
+                <div class="invalid-feedback" id="partner-reset-confirm-password-error"></div>
+            </div>
+            <button type="submit" class="reset-btn">Reset Password</button>
+            <div class="meta-row">Back to <span onclick="switchForm('partner', 'login')">login</span></div>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

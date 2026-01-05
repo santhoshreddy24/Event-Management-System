@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNM-EventConnect Advanced Partner Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script>
+        // Fallback for jQuery if CDN fails
+        if (typeof jQuery === 'undefined') {
+            document.write('<script src="jquery-3.6.0.min.js"><\/script>');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js" defer></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js" defer></script>
+    
+    <style>
+        /* BASE & THEME */
+        body { 
+            transition: background-color 0.3s, color 0.3s; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        /* Dynamic Dark Mode Styles */
+        body.dark-mode { 
+            background-color: #1a1a2e;
+            color: #e4e4f7; 
+        }
+        body.dark-mode .bg-light { 
+            background-color: #2c2c47 !important; 
+            color: #e4e4f7; 
+            border-right: 1px solid #45456c;
+        }
+        body.dark-mode .card { 
+            background-color: #2c2c47; 
+            color: #e4e4f7; 
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+        }
+        body.dark-mode .table { 
+            color: #e4e4f7; 
+        }
+        body.dark-mode .navbar-dark { 
+            background-color: #007bff !important;
+        }
+        body.dark-mode .nav-link { 
+            color: #ccc !important;
+        }
+        body.dark-mode .nav-link.active {
+            color: #fff !important;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        
+        /* ADVANCED UI: CARDS & PHOTOS */
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 5px solid #007bff; 
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+        }
+        .nav-profile-photo {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+            margin-right: 5px;
+            border: 2px solid white;
+        }
+        .sidebar { border-right: 1px solid #dee2e6; }
+        #calendar { max-width: 900px; margin: 40px auto; }
+
+        /* FIX: Align action buttons in assignment tables */
+        .action-cell {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px; 
+        }
+        .action-cell button {
+            margin: 0;
+            min-width: 80px; 
+            padding: 5px 10px; 
+            font-size: 0.85rem;
+        }
+        .table-responsive td:last-child {
+            white-space: normal;
+        }
+        /* Custom card for service display */
+        #partnerServiceCard {
+            border-top: 5px solid var(--bs-primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand dashboard-link" href="#dashboard">SNM-EventConnect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item" id="becomePartnerLink">
+                        <a class="nav-link text-warning fw-bold" href="#become-partner"><i class="bi bi-person-plus"></i> Become a Partner</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profile" id="navProfileLink">
+                            <img src="https://via.placeholder.com/30" alt="Profile Photo" class="img-fluid rounded-circle nav-profile-photo" id="navProfilePhoto">
+                            Hello, <span id="navUserName">Loading...</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="darkModeToggle"><i class="bi bi-moon-stars"></i> Dark Mode</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="logou.php" id="logoutButton"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#dashboard"><i class="bi bi-house-door"></i> Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#assignments"><i class="bi bi-calendar-check"></i> My Assignments</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#profile"><i class="bi bi-person"></i> Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#notifications"><i class="bi bi-bell"></i> Notifications <span class="badge bg-danger ms-1" id="notificationCount"></span></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                
+                <div id="dashboard">
+                    <h2 class="mt-4">Welcome to Your SNM-EventConnect Partner Dashboard</h2>
+                    <p>Manage your assigned events and view your specialization details.</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-xl-6 col-lg-6">
+                            <div class="card shadow h-100 py-2" id="partnerServiceCard" style="display: none;">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-uppercase mb-1 text-primary">Your Service Specialization</div>
+                                            <div class="h4 mb-0 font-weight-bold text-gray-800" id="currentServiceType"></div>
+                                            <p class="card-text mt-2 text-muted" id="serviceDescription"></p>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="bi bi-gear fa-3x text-gray-300" id="serviceIcon"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Assignments</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalAssignments">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="bi bi-calendar-check fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Confirmed</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="confirmedCount">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="bi bi-check-circle fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-primary">Upcoming Assignments (Filtered by <span id="filteredServiceSpan">Service Type</span>)</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="recentAssignmentsTable" width="100%" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Event</th>
+                                                    <th>Date</th>
+                                                    <th>Service</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Assignment Calendar</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div id="calendar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Assignment Trend</h4>
+                    <div class="card shadow p-3">
+                        <canvas id="serviceTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="assignments" style="display:none;">
+                    <h2 class="mt-4">My Assignments</h2>
+                    <p class="text-muted">These are assignments matching your service specialization (<span id="assignmentFilterService">Loading...</span>).</p>
+                    <div class="mb-3 d-flex align-items-center gap-3">
+                        <div class="d-flex align-items-center">
+                            <label for="statusFilter" class="form-label me-2 mb-0">Filter by Status:</label>
+                            <select class="form-select w-auto" id="statusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <label for="serviceFilter" class="form-label me-2 mb-0">Filter by Service:</label>
+                            <select class="form-select w-auto" id="serviceFilter">
+                                <option value="">All Services</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped" id="assignmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Event</th>
+                                    <th>Date</th>
+                                    <th>Service</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Client Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <div id="profile" style="display:none;">
+                    <h2 class="mt-4">My Profile</h2>
+                    <div class="card shadow p-4">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-4 text-center">
+                                    <img src="https://via.placeholder.com/150" alt="Profile Photo" class="img-fluid rounded-circle mb-3 profile-photo" id="profilePhotoDisplay">
+                                    <input type="file" class="form-control" id="photoUpload" accept="image/*">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Name</label>
+                                        <input type="text" class="form-control" id="name" name="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label">Username</label>
+                                        <input type="text" class="form-control" id="username" name="username" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Address</label>
+                                        <textarea class="form-control" id="address" name="address" rows="3"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="serviceType" class="form-label">Service Type (Specialization)</label>
+                                        <input type="text" class="form-control" id="serviceType" name="service_type" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="notifications" style="display:none;">
+                    <h2 class="mt-4">Notifications</h2>
+                    <ul class="list-group" id="notificationsList">
+                    </ul>
+                </div>
+
+                <div id="become-partner" style="display:none;">
+                    <h2 class="mt-4">Become a SNM-EventConnect Partner</h2>
+                    <p class="text-muted">Submit your service application for administrative review. Once approved and you log in, your dashboard will become fully active.</p>
+                    <div class="card shadow p-4">
+                        <form id="partnerRegistrationForm">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="regFirstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="regFirstName" name="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="regLastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="regLastName" name="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="regEmail" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="regPhone" name="phone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regAddress" class="form-label">Address / Service Base Location</label>
+                                <textarea class="form-control" id="regAddress" name="address" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regServiceType" class="form-label">Service Specialization</label>
+                                <select class="form-select" id="regServiceType" name="serviceType" required>
+                                    <option value="" disabled selected>Select your service area</option>
+                                    <option value="Event Management">Event Management</option>
+                                    <option value="Catering">Catering</option>
+                                    <option value="Photography">Photography</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="documentFile" class="form-label">Supporting Document (Portfolio/License)</label>
+                                <input class="form-control" type="file" id="documentFile" name="documentFile" accept=".pdf,.doc,.docx,.jpg,.png" required>
+                                <small class="text-muted">This file is sent to the admin for review.</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-success btn-lg" id="regSubmitBtn">
+                                <i class="bi bi-check-circle"></i> Submit Application
+                            </button>
+                        </form>
+                        <div id="regResponseMessage" class="d-none alert mt-3" role="alert"></div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="updateAssignmentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="assignmentModalTitle">Update Assignment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="updateAssignmentForm">
+                        <input type="hidden" id="assignmentId">
+                        <div class="mb-3">
+                            <label for="modalServiceType" class="form-label">Service</label>
+                            <input type="text" class="form-control" id="modalServiceType" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventName" class="form-label">Event Name</label>
+                            <input type="text" class="form-control" id="eventName" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="assignmentDate" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="assignmentDate" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientPhone" class="form-label">Client Contact Phone</label>
+                            <input type="tel" class="form-control" id="clientPhone" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="statusUpdate" class="form-label">Update Status</label>
+                            <select class="form-select" id="statusUpdate">
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes" rows="3" placeholder="Add any notes or updates..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="updateAssignment">Update</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="viewDetailsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Assignment Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="detailsContent"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- GLOBAL DATA & INITIALIZATION ---
+        let assignments = [];
+        let upcomingAssignments = [];
+        let notifications = [
+            { message: 'Welcome to your partner dashboard!', type: 'primary', isNew: true, timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) }
+        ];
+        let partnerServiceType = ''; 
+        let recentAssignmentsTable, assignmentsTable, calendar, serviceTrendChart;
+
+        // --- UTILITY: GET TODAY'S DATE IN YYYY-MM-DD FORMAT ---
+        function getTodayDateString() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // --- SESSION CHECK ---
+        async function checkSession() {
+            try {
+                // Check session using partner_api.php
+                const response = await fetch('partner_api.php?action=check_session');
+                if (!response.ok) throw new Error('Session check failed');
+                const result = await response.json();
+                
+                // If user is not logged in, redirect
+                if (!result.success) {
+                    alert('Please log in to access the dashboard.');
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Session check error:', error);
+                alert('Error verifying session. Please log in again.');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // --- Profile Functions (Dynamic AJAX) ---
+        async function loadProfileData() {
+            try {
+                // Fetch user data using partner_api.php
+                const response = await fetch('partner_api.php?action=get_user_data');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                const text = await response.text();
+                try {
+                    const result = JSON.parse(text);
+                    if (result.success) {
+                        const userData = result.user;
+                        
+                        // Populate profile inputs
+                        document.getElementById('name').value = userData.name || '';
+                        document.getElementById('username').value = userData.username || '';
+                        document.getElementById('email').value = userData.email || '';
+                        document.getElementById('phone').value = userData.phone || '';
+                        document.getElementById('address').value = userData.address || '';
+                        
+                        // CRITICAL FIX: Ensure specialization is set from DB, falling back to 'General' only if DB field is empty/null
+                        window.partnerServiceType = userData.service_type || 'General'; 
+                        document.getElementById('serviceType').value = window.partnerServiceType; 
+                        
+                        const photoUrl = userData.photo_url || 'https://via.placeholder.com/30';
+                        document.getElementById('profilePhotoDisplay').src = photoUrl;
+                        document.getElementById('navProfilePhoto').src = photoUrl;
+                        document.getElementById('navUserName').textContent = userData.name ? userData.name.split(' ')[0] : 'Partner';
+                        
+                        // Update Service Card 
+                        updateServiceDisplay(window.partnerServiceType);
+                        
+                        // CONDITIONAL HIDE/SHOW FOR "BECOME A PARTNER" LINK
+                        const becomePartnerLi = document.getElementById('becomePartnerLink');
+                        if (becomePartnerLi) {
+                            // If serviceType is set and not 'General' (meaning they were approved), hide the link.
+                            if (window.partnerServiceType && window.partnerServiceType !== 'General') {
+                                becomePartnerLi.style.display = 'none';
+                                
+                                // Check if an approval notification should be displayed once
+                                if (!sessionStorage.getItem('approval_notified_' + userData.id)) {
+                                    notifications.push({ 
+                                        message: `Account approved! Specialization set to ${window.partnerServiceType}. Your profile is now active.`, 
+                                        type: 'success', 
+                                        isNew: true, 
+                                        timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) 
+                                    });
+                                    sessionStorage.setItem('approval_notified_' + userData.id, 'true');
+                                    loadNotifications();
+                                }
+                            } else {
+                                // Keep visible if profile data is general/missing
+                                becomePartnerLi.style.display = 'list-item';
+                            }
+                        }
+
+                    } else {
+                        console.error("Failed to load user data:", result.message);
+                        alert("Failed to load profile data: " + result.message);
+                    }
+                } catch (e) {
+                    console.error('Invalid JSON response:', text);
+                    alert('Error parsing server response. Check server logs for PHP errors.');
+                }
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                alert('Connection error. Please check your server and network.');
+            }
+        }
+        
+        function updateServiceDisplay(serviceType) {
+            const card = document.getElementById('partnerServiceCard');
+            const icon = document.getElementById('serviceIcon');
+            const desc = document.getElementById('serviceDescription');
+            const assignServiceSpan = document.getElementById('assignmentFilterService');
+            const filteredServiceSpan = document.getElementById('filteredServiceSpan');
+            
+            document.getElementById('currentServiceType').textContent = serviceType;
+            assignServiceSpan.textContent = serviceType;
+            filteredServiceSpan.textContent = serviceType;
+
+            card.style.display = 'block';
+
+            // Set dynamic icon and description
+            switch(serviceType) {
+                case 'Event Management':
+                    icon.className = 'bi bi-calendar-event-fill fa-3x text-primary';
+                    desc.textContent = 'You are the specialist for comprehensive event planning and coordination assignments.';
+                    break;
+                case 'Catering':
+                    icon.className = 'bi bi-utensils fa-3x text-success';
+                    desc.textContent = 'Your focus is on catering services, responsible for managing food and beverage assignments.';
+                    break;
+                case 'Photography':
+                    icon.className = 'bi bi-camera-fill fa-3x text-info';
+                    desc.textContent = 'You handle photography and visual documentation assignments for all scheduled events.';
+                    break;
+                case 'General':
+                    icon.className = 'bi bi-gear fa-3x text-warning';
+                    desc.textContent = 'Application/Service status pending or needs update. Contact admin for approval.';
+                    break;
+                default:
+                    icon.className = 'bi bi-gear fa-3x text-secondary';
+                    desc.textContent = 'Service status pending or needs update. Contact admin for approval.';
+            }
+        }
+
+
+        async function saveProfileData(e) {
+            e.preventDefault();
+            const formData = new FormData(document.getElementById('profileForm'));
+            const data = {
+                action: 'update_profile',
+                name: formData.get('name'),
+                username: formData.get('username'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                address: formData.get('address'),
+                // The service type is read-only but included for API consistency
+                service_type: document.getElementById('serviceType').value, 
+                photoUrl: document.getElementById('profilePhotoDisplay').src
+            };
+            try {
+                const response = await fetch('partner_api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(data).toString(),
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                const result = await response.json();
+                alert(result.message);
+                if (result.success) {
+                    loadProfileData();
+                    notifications.push({ message: `Profile updated successfully!`, type: 'primary', isNew: true, timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) });
+                    loadNotifications();
+                }
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                alert('Error updating profile. Check server logs.');
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', saveProfileData);
+
+        // --- DataTables and FullCalendar initialization logic ---
+        async function initializeJQueryCode() {
+            if (typeof jQuery === 'undefined' || !jQuery.fn.DataTable) {
+                setTimeout(initializeJQueryCode, 500);
+                return;
+            }
+            if (jQuery.fn.DataTable.isDataTable('#recentAssignmentsTable')) { jQuery('#recentAssignmentsTable').DataTable().destroy(); }
+            recentAssignmentsTable = jQuery('#recentAssignmentsTable').DataTable({ paging: false, searching: false, info: false, ordering: false, dom: 'tip' });
+            if (jQuery.fn.DataTable.isDataTable('#assignmentsTable')) { jQuery('#assignmentsTable').DataTable().destroy(); }
+            assignmentsTable = jQuery('#assignmentsTable').DataTable();
+            
+            // Ensure specialization from server (and session) is fully loaded before fetching assignments
+            await loadProfileData(); // sets window.partnerServiceType and updates session service_type
+            await loadAssignmentsData();
+            loadNotifications();
+        }
+
+        function initializeCalendar() {
+             if (typeof FullCalendar === 'undefined') { setTimeout(initializeCalendar, 500); return; }
+            var calendarEl = document.getElementById('calendar');
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay' },
+                editable: false, events: [],
+            });
+            calendar.render();
+            window.calendar = calendar;
+        }
+
+        window.addEventListener('load', () => {
+            checkSession();
+            initializeJQueryCode();
+            initializeCalendar();
+        });
+
+        // --- Load Assignments Data (Dynamic AJAX) ---
+        // Uses partner_api.php to fetch bookings filtered by specialization on the server
+        async function loadAssignmentsData() {
+            try {
+                // 1) Load assigned bookings for this partner (server filters by specialization if approved)
+                const resAssigned = await fetch('partner_api.php?action=get_bookings');
+                const txtAssigned = await resAssigned.text();
+                if (!resAssigned.ok) { throw new Error(`HTTP error! Status: ${resAssigned.status}`); }
+                const resultAssigned = JSON.parse(txtAssigned);
+                
+                if (resultAssigned.success) {
+                    // Ensure all bookings have required fields and parse costs
+                    assignments = resultAssigned.bookings.map(b => ({
+                        ...b,
+                        cost: parseFloat(b.cost || 0),
+                        // Ensure all required fields have default values
+                        status: b.status || 'Pending',
+                        service_name: b.service_name || 'Unnamed Service',
+                        event_type: b.event_type || 'General',
+                        booking_date: b.booking_date || new Date().toISOString().split('T')[0],
+                        location: b.location || 'Location not specified'
+                    }));
+                    
+                    console.log('Assigned bookings loaded:', assignments);
+                } else {
+                    console.error('Failed to load assigned bookings:', resultAssigned.message);
+                    assignments = [];
+                }
+
+                // 2) Load upcoming by service (not limited to this partner), to populate the Upcoming section
+                try {
+                    const resUpcoming = await fetch('partner_api.php?action=get_upcoming_by_service');
+                    const txtUpcoming = await resUpcoming.text();
+                    if (resUpcoming.ok) {
+                        const resultUpcoming = JSON.parse(txtUpcoming);
+                        if (resultUpcoming.success) {
+                            upcomingAssignments = (resultUpcoming.bookings || []).map(b => ({
+                                ...b,
+                                cost: parseFloat(b.cost || 0),
+                                // Ensure all required fields have default values
+                                status: b.status || 'Pending',
+                                service_name: b.service_name || 'Unnamed Service',
+                                event_type: b.event_type || 'General',
+                                booking_date: b.booking_date || new Date().toISOString().split('T')[0],
+                                location: b.location || 'Location not specified'
+                            }));
+                            console.log('Upcoming services loaded:', upcomingAssignments);
+                        } else {
+                            console.warn('No upcoming services found or error:', resultUpcoming.message);
+                            upcomingAssignments = [];
+                        }
+                    } else {
+                        console.error('Failed to load upcoming services:', resUpcoming.status);
+                        upcomingAssignments = [];
+                    }
+                } catch (e) {
+                    console.error('Error loading upcoming by service:', e);
+                    upcomingAssignments = [];
+                }
+
+                // 3) Render UI
+                loadDashboard();
+                loadAssignments();
+                updateCalendar();
+                populateServiceFilter();
+            } catch (error) {
+                console.error('Error fetching assignments:', error);
+            }
+        }
+
+        // --- Assignment Update Logic (AJAX) ---
+        document.getElementById('updateAssignment').addEventListener('click', async () => {
+            const assignmentId = document.getElementById('assignmentId').value;
+            const status = document.getElementById('statusUpdate').value;
+            const notes = document.getElementById('notes').value;
+
+            const formData = { action: 'update_assignment_status', id: parseInt(assignmentId), status: status, notes: notes, };
+
+            try {
+                const response = await fetch('partner_api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(formData).toString(),
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    bootstrap.Modal.getInstance(document.getElementById('updateAssignmentModal')).hide();
+                    showNotification(result.message, status === 'Completed' ? 'success' : 'warning', true);
+                    await loadAssignmentsData(); 
+                } else {
+                    alert(result.message || 'Unknown error occurred.');
+                }
+            } catch (error) {
+                console.error('Error during assignment update:', error);
+                alert(`Error during update. Check server logs.`);
+            }
+        });
+
+        // View details (My Assignments and Upcoming)
+        document.addEventListener('click', async function(e) {
+            const btn = e.target.closest('.viewDetails');
+            if (!btn) return;
+            const id = parseInt(btn.dataset.id);
+            const assignment = (assignments.find(a => a.id === id)) || (upcomingAssignments.find(a => a.id === id));
+            if (!assignment) return;
+            const html = `
+                <div class="mb-2"><strong>ID:</strong> ${assignment.id}</div>
+                <div class="mb-2"><strong>Event:</strong> ${assignment.event_type}</div>
+                <div class="mb-2"><strong>Date:</strong> ${assignment.booking_date}</div>
+                <div class="mb-2"><strong>Service:</strong> ${assignment.service_name}</div>
+                <div class="mb-2"><strong>Location:</strong> ${assignment.location || 'N/A'}</div>
+                <div class="mb-2"><strong>Status:</strong> ${assignment.status}</div>
+                <div class="mb-2"><strong>Client Contact:</strong> ${assignment.contact_phone || 'N/A'}</div>
+                <div class="mb-2"><strong>Cost:</strong> ${typeof assignment.cost !== 'undefined' ? assignment.cost : 'N/A'}</div>
+                <div class="mb-2"><strong>Notes:</strong> ${assignment.notes ? assignment.notes : '—'}</div>
+            `;
+            document.getElementById('detailsContent').innerHTML = html;
+            new bootstrap.Modal(document.getElementById('viewDetailsModal')).show();
+        });
+
+        // Approve assignment (claim if unassigned)
+        document.addEventListener('click', async function(e) {
+            const btn = e.target.closest('.approveAssignment');
+            if (!btn) return;
+            const id = parseInt(btn.dataset.id);
+            const notes = prompt('Optional: add a note for approval', '');
+            try {
+                const response = await fetch('partner_api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ action: 'approve_assignment', id, notes: notes || '' }).toString(),
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'success', true);
+                    await loadAssignmentsData();
+                } else {
+                    alert(result.message || 'Failed to approve.');
+                }
+            } catch (err) {
+                console.error('Approve error', err);
+                alert('Error approving assignment.');
+            }
+        });
+
+        // Reject assignment
+        document.addEventListener('click', async function(e) {
+            const btn = e.target.closest('.rejectAssignment');
+            if (!btn) return;
+            const id = parseInt(btn.dataset.id);
+            const notes = prompt('Optional: add a note for rejection', '');
+            try {
+                const response = await fetch('partner_api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ action: 'reject_assignment', id, notes: notes || '' }).toString(),
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showNotification(result.message, 'warning', true);
+                    await loadAssignmentsData();
+                } else {
+                    alert(result.message || 'Failed to reject.');
+                }
+            } catch (err) {
+                console.error('Reject error', err);
+                alert('Error rejecting assignment.');
+            }
+        });
+
+        // --- Partner Registration Logic (Sends to a separate API) ---
+        document.getElementById('partnerRegistrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const submitBtn = document.getElementById('regSubmitBtn');
+            const responseDiv = document.getElementById('regResponseMessage');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Submitting...';
+            responseDiv.classList.add('d-none');
+            responseDiv.classList.remove('alert-success', 'alert-danger');
+
+            const formData = new FormData(form);
+            formData.append('action', 'register_partner'); 
+
+            try {
+                const response = await fetch('partner_registration_api.php', { method: 'POST', body: formData, });
+                const result = await response.json();
+                
+                if (result.success) {
+                    responseDiv.classList.remove('d-none');
+                    responseDiv.classList.add('alert-success');
+                    responseDiv.textContent = result.message;
+                    form.reset();
+                } else {
+                    // Handle known case where an account already exists for this email
+                    const msg = (result.message || '').toLowerCase();
+                    responseDiv.classList.remove('d-none');
+                    if (msg.includes('account already exists') || msg.includes('please log in')) {
+                        responseDiv.classList.add('alert-warning');
+                        responseDiv.innerHTML = `${result.message} <a href="login.html" class="alert-link">Go to Login</a>.`;
+                    } else {
+                        responseDiv.classList.add('alert-danger');
+                        responseDiv.textContent = result.message || 'Submission failed.';
+                    }
+                }
+            } catch (error) {
+                console.error('Registration Error:', error);
+                responseDiv.classList.remove('d-none');
+                responseDiv.classList.add('alert-danger');
+                responseDiv.textContent = `Submission failed. An error occurred: ${error.message}`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-check-circle"></i> Submit Application';
+            }
+        });
+
+        // --- Helper Functions ---
+        function loadDashboard() { 
+            const today = getTodayDateString();
+            if (jQuery.fn.DataTable.isDataTable('#recentAssignmentsTable')) { recentAssignmentsTable.clear().draw(); }
+            
+            // Ensure UI displays data for the approved specialization
+            const filteredAssignments = (window.partnerServiceType && window.partnerServiceType !== 'General')
+                ? assignments.filter(a => a.service_name === window.partnerServiceType)
+                : assignments;
+
+            // Use upcomingAssignments (global-by-service) for the dashboard Upcoming widget when available
+            const upcomingSource = (Array.isArray(upcomingAssignments) && upcomingAssignments.length > 0)
+                ? upcomingAssignments
+                : filteredAssignments;
+
+            const presentAndUpcomingAssignments = upcomingSource
+                .filter(a => a.booking_date >= today && !a.status.includes('Completed'))
+                .sort((a, b) => new Date(a.booking_date) - new Date(b.booking_date));
+
+            presentAndUpcomingAssignments.slice(0, 5).forEach(assignment => {
+                const statusBadge = getStatusBadge(assignment.status);
+                const actions = `<div class="action-cell"><button class="btn btn-sm btn-info viewDetails" data-id="${assignment.id}"><i class="bi bi-eye"></i> View</button><button class="btn btn-sm btn-warning updateAssignment" data-id="${assignment.id}"><i class="bi bi-pencil"></i> Update</button></div>`;
+                recentAssignmentsTable.row.add([assignment.event_type, assignment.booking_date, assignment.service_name, statusBadge, actions]).draw(false);
+            });
+            document.getElementById('totalAssignments').textContent = filteredAssignments.length;
+            document.getElementById('confirmedCount').textContent = filteredAssignments.filter(a => a.status === 'Confirmed').length;
+            renderServiceTrendChart(filteredAssignments);
+        }
+
+        function loadAssignments() { 
+            if (jQuery.fn.DataTable.isDataTable('#assignmentsTable')) { assignmentsTable.clear().draw(); }
+
+            // Show all assigned items returned by API; filtering is applied via DataTables searches below
+            const items = assignments;
+
+            items.forEach(assignment => {
+                const statusBadge = getStatusBadge(assignment.status);
+                // My Assignments: View + Approve + Reject (no Update button)
+                let actions = `<div class=\"action-cell\">` +
+                              `<button class=\"btn btn-sm btn-info viewDetails\" data-id=\"${assignment.id}\"><i class=\"bi bi-eye\"></i> View</button>` +
+                              `<button class=\"btn btn-sm btn-success approveAssignment\" data-id=\"${assignment.id}\"><i class=\"bi bi-check\"></i> Approve</button>` +
+                              `<button class=\"btn btn-sm btn-danger rejectAssignment\" data-id=\"${assignment.id}\"><i class=\"bi bi-x\"></i> Reject</button>` +
+                              `</div>`;
+                assignmentsTable.row.add([assignment.id, assignment.event_type, assignment.booking_date, assignment.service_name, assignment.location, statusBadge, assignment.contact_phone || 'N/A', actions]).draw(false);
+            });
+            const statusVal = document.getElementById('statusFilter').value || '';
+            const serviceVal = document.getElementById('serviceFilter').value || '';
+            // Apply combined filters
+            assignmentsTable.column(5).search(statusVal).column(3).search(serviceVal).draw();
+        }
+
+        function populateServiceFilter() {
+            const serviceSelect = document.getElementById('serviceFilter');
+            if (!serviceSelect) return;
+            const services = Array.from(new Set(assignments.map(a => a.service_name).filter(Boolean))).sort();
+            // Reset options
+            serviceSelect.innerHTML = '<option value="">All Services</option>' + services.map(s => `<option value="${s}">${s}</option>`).join('');
+        }
+
+        // Filter listeners
+        document.addEventListener('change', function(e){
+            if (e.target && e.target.id === 'statusFilter') {
+                // Re-apply filters
+                const statusVal = e.target.value || '';
+                const serviceVal = document.getElementById('serviceFilter').value || '';
+                assignmentsTable.column(5).search(statusVal).column(3).search(serviceVal).draw();
+            }
+            if (e.target && e.target.id === 'serviceFilter') {
+                const serviceVal = e.target.value || '';
+                const statusVal = document.getElementById('statusFilter').value || '';
+                assignmentsTable.column(3).search(serviceVal).column(5).search(statusVal).draw();
+            }
+        });
+
+        function updateCalendar() {
+            if (!window.calendar) return;
+            window.calendar.removeAllEvents();
+            const filteredAssignments = (window.partnerServiceType && window.partnerServiceType !== 'General')
+                ? assignments.filter(a => a.service_name === window.partnerServiceType)
+                : assignments;
+            filteredAssignments.forEach(assignment => {
+                if (!assignment.status.includes('Completed')) {
+                    window.calendar.addEvent({
+                        title: `${assignment.service_name}: ${assignment.event_type}`,
+                        start: assignment.booking_date,
+                        color: assignment.service_name === 'Event Management' ? '#0d6efd' : assignment.service_name === 'Catering' ? '#198754' : '#0dcaf0'
+                    });
+                }
+            });
+        }
+        
+        function renderServiceTrendChart(source = null) {
+            const dataset = Array.isArray(source) ? source : assignments;
+            const serviceCounts = dataset.reduce((acc, assignment) => { acc[assignment.service_name] = (acc[assignment.service_name] || 0) + 1; return acc; }, {});
+            const labels = Object.keys(serviceCounts);
+            const data = Object.values(serviceCounts);
+            
+            const colors = {
+                'Event Management': '#0d6efd',
+                'Catering': '#198754',
+                'Photography': '#0dcaf0',
+                'Other': '#6c757d'
+            };
+            const backgroundColors = labels.map(label => colors[label] ? colors[label] + '80' : colors['Other'] + '80'); 
+            const borderColors = labels.map(label => colors[label] || colors['Other']);
+
+            const ctx = document.getElementById('serviceTrendChart').getContext('2d');
+            if (serviceTrendChart) { serviceTrendChart.destroy(); }
+            serviceTrendChart = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: labels, datasets: [{ label: 'Total Assignments by Service', data: data, backgroundColor: backgroundColors, borderColor: borderColors, borderWidth: 1 }] },
+                options: { responsive: true, scales: { y: { beginAtZero: true, title: { display: true, text: 'Number of Assignments' }, ticks: { precision: 0 } } } }
+            });
+        }
+
+        function showNotification(message, type = 'primary', isNew = true) {
+            const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true });
+            notifications.push({ message, type, isNew, timestamp });
+            loadNotifications();
+        }
+
+        function loadNotifications() {
+            const list = document.getElementById('notificationsList');
+            list.innerHTML = '';
+            let newCount = notifications.filter(n => n.isNew).length;
+            notifications.slice().reverse().forEach((note, index) => {
+                const originalIndex = notifications.length - 1 - index;
+                const isNew = note.isNew;
+                const statusText = isNew ? (note.type === 'primary' ? 'New' : note.type === 'warning' ? 'Updated' : note.type === 'success' ? 'Approval' : 'Read') : 'Read';
+                list.insertAdjacentHTML('beforeend', `<li class="list-group-item d-flex justify-content-between align-items-center ${isNew ? 'list-group-item-primary' : ''} mark-as-read" data-index="${originalIndex}">${note.message}<span class="badge bg-${isNew ? note.type : 'secondary'} rounded-pill">${statusText}</span></li>`);
+            });
+            document.getElementById('notificationCount').textContent = newCount > 0 ? newCount : '';
+        }
+
+        // Mark notifications as read on click
+        document.addEventListener('click', function(e) {
+            const notifItem = e.target.closest('.mark-as-read');
+            if (notifItem) {
+                const idx = parseInt(notifItem.getAttribute('data-index'), 10);
+                if (!isNaN(idx) && notifications[idx]) {
+                    notifications[idx].isNew = false;
+                    loadNotifications();
+                }
+            }
+        });
+
+        function getStatusBadge(status) {
+            let color = 'secondary';
+            if (status.includes('Confirmed')) color = 'success';
+            else if (status.includes('Pending')) color = 'warning';
+            else if (status.includes('In Progress')) color = 'info';
+            else if (status.includes('Completed')) color = 'primary';
+            else if (status.includes('Rejected')) color = 'danger';
+            return `<span class="badge bg-${color}">${status}</span>`;
+        }
+        
+        // Event delegation for Update button in recentAssignmentsTable and assignmentsTable
+        document.addEventListener('click', function(e) {
+            const target = e.target.closest('.updateAssignment');
+            if (target) {
+                const assignmentId = parseInt(target.dataset.id);
+                const assignment = assignments.find(a => a.id === assignmentId);
+                if (assignment) {
+                    document.getElementById('assignmentId').value = assignment.id;
+                    document.getElementById('modalServiceType').value = assignment.service_name;
+                    document.getElementById('eventName').value = assignment.event_type;
+                    document.getElementById('location').value = assignment.location;
+                    document.getElementById('assignmentDate').value = assignment.booking_date;
+                    document.getElementById('clientPhone').value = assignment.contact_phone || 'N/A';
+                    document.getElementById('statusUpdate').value = assignment.status;
+                    document.getElementById('notes').value = assignment.notes || '';
+                    
+                    const updateModal = new bootstrap.Modal(document.getElementById('updateAssignmentModal'));
+                    updateModal.show();
+                }
+            }
+        });
+
+
+        document.querySelectorAll('.nav-link, .navbar-brand').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const target = link.getAttribute('href');
+                if (target && target.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelectorAll('main > div').forEach(section => section.style.display = 'none');
+                    document.querySelector(target).style.display = 'block';
+                    document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+                    const sidebarLink = document.querySelector(`.sidebar .nav-link[href="${target}"]`);
+                    if (sidebarLink) { sidebarLink.classList.add('active'); }
+                    if (target === '#dashboard') { loadDashboard(); updateServiceDisplay(window.partnerServiceType); }
+                    if (target === '#assignments') loadAssignments();
+                    if (target === '#notifications') loadNotifications();
+                    if (target === '#profile') loadProfileData();
+                }
+            });
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+body {
+    min-height: 100vh;
+    background: #f9fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin: 0;
+    color: #222;
+}
+.glass-card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    max-width: 420px;
+    width: 90vw;
+    padding: 36px 32px;
+    text-align: center;
+    position: relative;
+}
+h2 {
+    margin-bottom: 28px;
+    font-weight: 700;
+    font-size: 2rem;
+    user-select: none;
+}
+.tabs {
+    display: flex;
+    margin-bottom: 24px;
+    justify-content: center;
+    gap: 24px;
+    user-select: none;
+}
+.tabs.hidden {
+    display: none;
+}
+.tab {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 18px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s, color 0.3s;
+    color: #777;
+}
+.tab.active {
+    border-color: #7957fc;
+    color: #7957fc;
+}
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+    text-align: left;
+    user-select: none;
+}
+.input-group label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    color: #444;
+}
+.input-group input {
+    width: 100%;
+    padding: 13px 14px 13px 40px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+    font-size: 16px;
+    color: #222;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+.input-group input:focus {
+    border-color: #7957fc;
+    box-shadow: 0 0 8px #cdbaff;
+}
+.eye-icon {
+    position: absolute;
+    top: 67%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+    fill: #888;
+    transition: fill 0.3s;
+    user-select: none;
+}
+.eye-icon:hover {
+    fill: #7957fc;
+}
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 24px;
+    user-select: none;
+    align-items: center;
+}
+.form-options label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.form-options input[type="checkbox"] {
+    margin-right: 6px;
+    accent-color: #7957fc;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+.form-options a {
+    color: #7957fc;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.form-options a:hover {
+    color: #583ecc;
+}
+button {
+    width: 100%;
+    padding: 14px 0;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(121,87,252,0.28);
+    transition: background 0.3s;
+    user-select: none;
+    display: block;
+}
+.login-btn, .register-btn, .reset-btn {
+    background: #7957fc;
+    color: #fff;
+}
+.login-btn:hover, .register-btn:hover, .reset-btn:hover {
+    background: #6244ef;
+    box-shadow: 0 8px 22px rgba(98,68,239,0.52);
+}
+.or-divider {
+    font-size: 14px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    gap: 10px;
+    user-select: none;
+}
+.or-divider::before,
+.or-divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #ccc;
+}
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+.social-icon-container {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.social-icon-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.social-icon-container img {
+    height: 24px;
+    width: 24px;
+    vertical-align: middle;
+}
+.g_id_signin_button > div {
+    overflow: hidden;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.g_id_signin_button:hover > div {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.meta-row {
+    font-size: 15px;
+    user-select: none;
+    color: #555;
+    margin-top: -10px;
+}
+.meta-row span {
+    color: #7957fc;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    user-select: none;
+}
+.meta-row span:hover {
+    color: #583ecc;
+}
+.hidden {
+    display: none;
+}
+.phone-group {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+.phone-group select {
+    padding: 12px 6px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+    font-size: 16px;
+    color: #222;
+    outline: none;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+    background-color: #f9fafc;
+}
+.phone-group select:focus {
+    border-color: #7957fc;
+    box-shadow: 0 0 8px #cdbaff;
+}
+.phone-group input {
+    padding-left: 14px;
+    flex-grow: 1;
+}
+.password-instructions-container {
+    position: relative;
+    margin-bottom: 18px;
+}
+.password-instructions {
+    font-size: 12px;
+    color: #555;
+    text-align: left;
+    padding: 8px 10px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    margin-top: 4px;
+    display: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+.password-instructions.visible {
+    display: block;
+    opacity: 1;
+}
+.password-instructions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.password-instructions li {
+    padding: 2px 0;
+    color: #777;
+    display: flex;
+    align-items: center;
+}
+.password-instructions li.valid {
+    color: #28a745;
+}
+.password-instructions li.invalid {
+    color: #dc3545;
+}
+.password-instructions li::before {
+    content: '✖';
+    margin-right: 5px;
+    font-weight: bold;
+    color: #dc3545;
+}
+.password-instructions li.valid::before {
+    content: '✔';
+    color: #28a745;
+}
+.password-input-group {
+    position: relative;
+    margin-bottom: 0;
+    text-align: left;
+    user-select: none;
+}
+@media (max-width: 540px) {
+    .glass-card {
+        max-width: 98vw;
+        padding: 28px 5vw;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+    button,
+    .input-group input {
+        font-size: 15px;
+        padding: 12px 0;
+    }
+}

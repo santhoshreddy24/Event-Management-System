@@ -1,0 +1,450 @@
+[08-Oct-2025 19:59:41 Europe/Berlin] Invalid action requested: update_assignment_status at 2025-10-08 19:59:41
+[08-Oct-2025 20:13:20 Europe/Berlin] Invalid action requested: update_assignment_status at 2025-10-08 20:13:20
+[08-Oct-2025 20:34:46 Europe/Berlin] Invalid action requested: update_assignment_status at 2025-10-08 20:34:46
+[08-Oct-2025 20:59:58 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:77
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(77): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 77
+[08-Oct-2025 21:01:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:77
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(77): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 77
+[08-Oct-2025 21:05:05 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:85
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(85): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 85
+[08-Oct-2025 21:10:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:85
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(85): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 85
+[08-Oct-2025 21:12:47 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:87
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(87): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 87
+[08-Oct-2025 21:17:27 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:85
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(85): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 85
+[08-Oct-2025 21:18:26 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:29 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:29 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:29 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:30 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:30 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:31 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:31 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:18:37 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:94
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(94): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 94
+[08-Oct-2025 21:24:31 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:127
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(127): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 127
+[08-Oct-2025 21:32:38 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:127
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(127): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 127
+[08-Oct-2025 22:02:33 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:121
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(121): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 121
+[08-Oct-2025 22:07:58 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'service_type' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php:121
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php(121): mysqli->prepare('INSERT INTO par...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\admin_api.php on line 121
+[08-Oct-2025 22:28:11 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:37:22 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:38:25 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:38:58 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:40:12 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:49:41 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:54:31 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:58:23 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 22:59:21 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 23:01:51 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 23:03:28 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 23:05:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 23:05:33 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 23:05:47 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 23:17:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:360
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(360): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 360
+[08-Oct-2025 23:24:35 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[08-Oct-2025 23:32:32 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[08-Oct-2025 23:33:10 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[08-Oct-2025 23:33:38 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[08-Oct-2025 23:44:49 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:00:41 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:11:52 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:13:02 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:15:21 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:24:29 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:24:48 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:26:35 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 05:28:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:16:25 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:421
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(421): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 421
+[09-Oct-2025 08:17:33 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:421
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(421): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 421
+[09-Oct-2025 08:22:16 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:27:52 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:28:40 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:31:56 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:35:29 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:36:34 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:38:10 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:40:00 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:45:06 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 08:56:36 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[09-Oct-2025 09:10:38 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[12-Oct-2025 11:39:07 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:389
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(389): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 389
+[12-Oct-2025 11:41:12 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[12-Oct-2025 11:43:26 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[12-Oct-2025 11:45:52 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[12-Oct-2025 11:48:43 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[12-Oct-2025 12:00:19 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[12-Oct-2025 12:00:45 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[12-Oct-2025 12:01:15 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[12-Oct-2025 12:01:49 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'john.doe@example.com' for key 'email' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_registration_api.php:90
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_registration_api.php(90): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_registration_api.php on line 90
+[12-Oct-2025 12:01:57 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'john.doe@example.com' for key 'email' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_registration_api.php:90
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_registration_api.php(90): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_registration_api.php on line 90
+[12-Oct-2025 12:02:18 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[13-Oct-2025 11:40:40 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'notes' in 'field list' in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php:428
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php(428): mysqli->prepare('SELECT id, even...')
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems\partner_api.php on line 428
+[22-Oct-2025 18:31:52 Europe/Berlin] Invalid action requested: get_admin_overview at 2025-10-22 18:31:52
+[22-Oct-2025 18:32:02 Europe/Berlin] Invalid action requested: get_admin_overview at 2025-10-22 18:32:02
+[22-Oct-2025 18:32:11 Europe/Berlin] Invalid action requested: get_admin_overview at 2025-10-22 18:32:11
+[22-Oct-2025 18:32:18 Europe/Berlin] Invalid action requested: get_admin_overview at 2025-10-22 18:32:18
+[23-Oct-2025 18:53:00 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function columnExists() in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:485
+Stack trace:
+#0 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 485
+[27-Oct-2025 16:30:18 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`app_database`.`service_bookings`, CONSTRAINT `service_bookings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE) in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:681
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php(681): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 681
+[27-Oct-2025 16:30:21 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`app_database`.`service_bookings`, CONSTRAINT `service_bookings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE) in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:681
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php(681): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 681
+[27-Oct-2025 16:30:37 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`app_database`.`service_bookings`, CONSTRAINT `service_bookings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE) in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:681
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php(681): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 681
+[27-Oct-2025 16:31:27 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`app_database`.`service_bookings`, CONSTRAINT `service_bookings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE) in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:681
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php(681): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 681
+[27-Oct-2025 16:31:30 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`app_database`.`service_bookings`, CONSTRAINT `service_bookings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE) in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:681
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php(681): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 681
+[27-Oct-2025 16:32:33 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`app_database`.`service_bookings`, CONSTRAINT `service_bookings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE) in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:681
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php(681): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 681
+[27-Oct-2025 16:32:40 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Cannot add or update a child row: a foreign key constraint fails (`app_database`.`service_bookings`, CONSTRAINT `service_bookings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE) in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php:681
+Stack trace:
+#0 C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php(681): mysqli_stmt->execute()
+#1 {main}
+  thrown in C:\Users\SANTHOSH\Xampp\htdocs\oems_123\partner_api.php on line 681
+[27-Oct-2025 16:50:17 Europe/Berlin] Partner service type: Event Management
+[27-Oct-2025 16:50:17 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[27-Oct-2025 16:50:17 Europe/Berlin] Exact match found for service: Event Management
+[27-Oct-2025 16:50:17 Europe/Berlin] Final matching services for 'Event Management': Event Management, Event Manager, Event Planner, Event Planning, Event Services, Event, Events, Event Coordination, Event Organizer, Full Service Event Planning, Corporate Events, Social Events, Wedding Planning, Conference Planning, Party Planning, Event Production
+[27-Oct-2025 16:55:42 Europe/Berlin] Partner service type: Event Management
+[27-Oct-2025 16:55:42 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[27-Oct-2025 16:55:42 Europe/Berlin] Exact match found for service: Event Management
+[27-Oct-2025 16:55:42 Europe/Berlin] Final matching services for 'Event Management': Event Management, Event Manager, Event Planner, Event Planning, Event Services, Event, Events, Event Coordination, Event Organizer, Full Service Event Planning, Corporate Events, Social Events, Wedding Planning, Conference Planning, Party Planning, Event Production
+[27-Oct-2025 16:56:53 Europe/Berlin] Partner service type: Photography
+[27-Oct-2025 16:56:53 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[27-Oct-2025 16:56:53 Europe/Berlin] Exact match found for service: Photography
+[27-Oct-2025 16:56:53 Europe/Berlin] Final matching services for 'Photography': Photography, Photo, Photographer, Photography Services, Photo Services
+[27-Oct-2025 16:57:14 Europe/Berlin] Partner service type: Event Management
+[27-Oct-2025 16:57:14 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[27-Oct-2025 16:57:14 Europe/Berlin] Exact match found for service: Event Management
+[27-Oct-2025 16:57:14 Europe/Berlin] Final matching services for 'Event Management': Event Management, Event Manager, Event Planner, Event Planning, Event Services, Event, Events, Event Coordination, Event Organizer, Full Service Event Planning, Corporate Events, Social Events, Wedding Planning, Conference Planning, Party Planning, Event Production
+[27-Oct-2025 17:05:29 Europe/Berlin] Partner service type: Event Management
+[27-Oct-2025 17:05:29 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[27-Oct-2025 17:05:29 Europe/Berlin] Exact match found for service: Event Management
+[27-Oct-2025 17:05:29 Europe/Berlin] Final matching services for 'Event Management': Event Management, Event Manager, Event Planner, Event Planning, Event Services, Event, Events, Event Coordination, Event Organizer, Full Service Event Planning, Corporate Events, Social Events, Wedding Planning, Conference Planning, Party Planning, Event Production
+[29-Oct-2025 18:31:52 Europe/Berlin] Partner service type: Event Management
+[29-Oct-2025 18:31:52 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[29-Oct-2025 18:31:52 Europe/Berlin] Exact match found for service: Event Management
+[29-Oct-2025 18:31:52 Europe/Berlin] Final matching services for 'Event Management': Event Management, Event Manager, Event Planner, Event Planning, Event Services, Event, Events, Event Coordination, Event Organizer, Full Service Event Planning, Corporate Events, Social Events, Wedding Planning, Conference Planning, Party Planning, Event Production
+[29-Oct-2025 18:32:37 Europe/Berlin] Partner service type: Event Management
+[29-Oct-2025 18:32:37 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[29-Oct-2025 18:32:37 Europe/Berlin] Exact match found for service: Event Management
+[29-Oct-2025 18:32:37 Europe/Berlin] Final matching services for 'Event Management': Event Management, Event Manager, Event Planner, Event Planning, Event Services, Event, Events, Event Coordination, Event Organizer, Full Service Event Planning, Corporate Events, Social Events, Wedding Planning, Conference Planning, Party Planning, Event Production
+[29-Oct-2025 18:34:58 Europe/Berlin] Partner service type: Photography
+[29-Oct-2025 18:34:58 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[29-Oct-2025 18:34:58 Europe/Berlin] Exact match found for service: Photography
+[29-Oct-2025 18:34:58 Europe/Berlin] Final matching services for 'Photography': Photography, Photo, Photographer, Photography Services, Photo Services
+[29-Oct-2025 18:39:31 Europe/Berlin] Partner service type: Catering
+[29-Oct-2025 18:39:31 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[29-Oct-2025 18:39:31 Europe/Berlin] Exact match found for service: Catering
+[29-Oct-2025 18:39:31 Europe/Berlin] Final matching services for 'Catering': Catering, Food, Caterer, Catering Services, Food & Beverage, Food Service
+[31-Oct-2025 12:27:05 Europe/Berlin] Partner service type: Photography
+[31-Oct-2025 12:27:05 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[31-Oct-2025 12:27:05 Europe/Berlin] Exact match found for service: Photography
+[31-Oct-2025 12:27:05 Europe/Berlin] Final matching services for 'Photography': Photography, Photo, Photographer, Photography Services, Photo Services
+[31-Oct-2025 12:31:16 Europe/Berlin] Partner service type: Photography
+[31-Oct-2025 12:31:16 Europe/Berlin] Available service mappings: Photography, Catering, Event Management, Venue, Decoration
+[31-Oct-2025 12:31:16 Europe/Berlin] Exact match found for service: Photography
+[31-Oct-2025 12:31:16 Europe/Berlin] Final matching services for 'Photography': Photography, Photo, Photographer, Photography Services, Photo Services

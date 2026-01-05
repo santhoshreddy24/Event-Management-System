@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNM-EventConnect Advanced User Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script>
+        // Fallback for jQuery if CDN fails
+        if (typeof jQuery === 'undefined') {
+            document.write('<script src="jquery-3.6.0.min.js"><\/script>');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js" defer></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js" defer></script>
+    <style>
+        /* BASE & THEME */
+        body { 
+            transition: background-color 0.3s, color 0.3s; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        /* Dynamic Dark Mode Styles */
+        body.dark-mode { 
+            background-color: #1a1a2e;
+            color: #e4e4f7; 
+        }
+        body.dark-mode .bg-light { 
+            background-color: #2c2c47 !important; 
+            color: #e4e4f7; 
+            border-right: 1px solid #45456c;
+        }
+        body.dark-mode .card { 
+            background-color: #2c2c47; 
+            color: #e4e4f7; 
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+        }
+        body.dark-mode .table { 
+            color: #e4e4f7; 
+        }
+        body.dark-mode .navbar-dark { 
+            background-color: #007bff !important;
+        }
+        body.dark-mode .nav-link { 
+            color: #ccc !important;
+        }
+        body.dark-mode .nav-link.active {
+            color: #fff !important;
+            background-color: #007bff;
+            border-radius: 5px;
+        }
+        
+        /* ADVANCED UI: CARDS & PHOTOS */
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 5px solid #007bff; 
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+        }
+        .nav-profile-photo {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+            margin-right: 5px;
+            border: 2px solid white;
+        }
+        .sidebar { border-right: 1px solid #dee2e6; }
+        body.dark-mode .sidebar { border-right: 1px solid #45456c; }
+
+        #calendar { max-width: 900px; margin: 40px auto; }
+
+        /* FIX: Align action buttons in booking tables */
+        .action-cell {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px; 
+        }
+        .action-cell button {
+            margin: 0;
+            min-width: 80px; 
+            padding: 5px 10px; 
+            font-size: 0.85rem;
+        }
+        .table-responsive td:last-child {
+            white-space: normal;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand dashboard-link" href="#dashboard">SNM-EventConnect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profile" id="navProfileLink">
+                            <img src="https://via.placeholder.com/30" alt="Profile Photo" class="img-fluid rounded-circle nav-profile-photo" id="navProfilePhoto">
+                            Hello, <span id="navUserName">Loading...</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="darkModeToggle"><i class="bi bi-moon-stars"></i> Dark Mode</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="logou.php" id="logoutButton"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#dashboard"><i class="bi bi-house-door"></i> Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#bookings"><i class="bi bi-calendar-event"></i> My Bookings</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services"><i class="bi bi-gear"></i> Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#profile"><i class="bi bi-person"></i> Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#notifications"><i class="bi bi-bell"></i> Notifications <span class="badge bg-danger ms-1" id="notificationCount"></span></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div id="dashboard">
+                    <h2 class="mt-4">Welcome to Your SNM-EventConnect Dashboard 🚀</h2>
+                    <p>Manage your events, photography, and catering bookings with advanced features.</p>
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Total Bookings</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalBookings">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="bi bi-book fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Events Booked</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="eventsCount">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="bi bi-calendar-event fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Caterers Booked</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="caterers">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="bi bi-utensils fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Photographers Hired</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="photographers">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="bi bi-camera fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-12 col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                    <h6 class="m-0 font-weight-bold text-primary">Upcoming Bookings & Present Events</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" id="recentBookingsTable" width="100%" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Event</th>
+                                                    <th>Date</th>
+                                                    <th>Service</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <h6 class="m-0 font-weight-bold text-primary">Event Calendar</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div id="calendar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="bookings" style="display:none;">
+                    <h2 class="mt-4">My Bookings 📅</h2>
+                    <div class="mb-3 d-flex align-items-center">
+                        <label for="statusFilter" class="form-label me-2 mb-0">Filter by Status:</label>
+                        <select class="form-select w-auto" id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped" id="bookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Event</th>
+                                    <th>Date</th>
+                                    <th>Service</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Cost</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="services" style="display:none;">
+                    <h2 class="mt-4">Services 🛠️</h2>
+                    <p>Browse and book services for events, photography, and catering.</p>
+                    <div class="mb-4 d-flex">
+                        <div class="input-group me-auto" style="width: 300px;">
+                            <input type="text" class="form-control" placeholder="Search services..." id="serviceSearch">
+                        </div>
+                    </div>
+                    <div id="servicesList" class="row">
+                        <div class="col-md-4 mb-4 default-service-card" data-service-type="Events">
+                            <div class="card shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-calendar-event-fill fa-3x mb-3 text-primary"></i>
+                                    <h5 class="card-title">Events</h5>
+                                    <p class="card-text">Professional event planning and management services across India.</p>
+                                    <button class="btn btn-primary bookService" data-service="Events">Book Service</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4 default-service-card" data-service-type="Catering">
+                            <div class="card shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-utensils fa-3x mb-3 text-success"></i>
+                                    <h5 class="card-title">Catering</h5>
+                                    <p class="card-text">Delicious catering options for all types of events.</p>
+                                    <button class="btn btn-primary bookService" data-service="Catering">Book Service</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4 default-service-card" data-service-type="Photography">
+                            <div class="card shadow">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-camera-fill fa-3x mb-3 text-info"></i>
+                                    <h5 class="card-title">Photography</h5>
+                                    <p class="card-text">Capture your moments with expert photographers.</p>
+                                    <button class="btn btn-primary bookService" data-service="Photography">Book Service</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h4 class="mt-4">Service Booking Trend</h4>
+                    <div class="card shadow p-3">
+                        <canvas id="serviceTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="profile" style="display:none;">
+                    <h2 class="mt-4">My Profile 👤</h2>
+                    <div class="card shadow p-4">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-4 text-center">
+                                    <img src="https://via.placeholder.com/150" alt="Profile Photo" class="img-fluid rounded-circle mb-3 profile-photo" id="profilePhotoDisplay">
+                                    <input type="file" class="form-control" id="photoUpload" accept="image/*">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="alert alert-danger d-none" role="alert" id="profileErrorAlert"></div>
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Name</label>
+                                        <input type="text" class="form-control" id="name" name="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label">Username</label>
+                                        <input type="text" class="form-control" id="username" name="username" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Address</label>
+                                        <textarea class="form-control" id="address" name="address" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="notifications" style="display:none;">
+                    <h2 class="mt-4">Notifications 🔔</h2>
+                    <ul class="list-group" id="notificationsList">
+                    </ul>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addBookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bookingModalTitle">Book Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addBookingForm">
+                        <input type="hidden" id="bookingId">
+                        <div class="mb-3">
+                            <label for="serviceType" class="form-label">Service</label>
+                            <input type="text" class="form-control" id="serviceType" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventName" class="form-label">Event Name</label>
+                            <select class="form-select" id="eventName"></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" placeholder="Enter city or location">
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventDate" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="eventDate">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactPhone" class="form-label">Contact Phone (Partner will use this)</label>
+                            <input type="tel" class="form-control" id="contactPhone" placeholder="Enter contact number">
+                        </div>
+                        <div class="mb-3">
+                            <label for="dynamicCost" class="form-label">Estimated Amount (INR)</label>
+                            <input type="text" class="form-control text-success font-weight-bold" id="dynamicCost" readonly value="₹ 0.00">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="bookBooking" data-cost="0">Book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="viewDetailsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Booking Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="detailsContent"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- GLOBAL DATA & INITIALIZATION ---
+        let bookings = [];
+        let notifications = [
+            { message: 'Welcome to your new dashboard!', type: 'primary', isNew: true, timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) }
+        ];
+        let userContactPhone = ''; 
+        let recentBookingsTable, bookingsTable, calendar, serviceTrendChart;
+
+        // --- UTILITY: GET TODAY'S DATE IN YYYY-MM-DD FORMAT ---
+        function getTodayDateString() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // --- UTILITY: DYNAMIC COST CALCULATION ---
+        function calculateCost(service) {
+            let baseRate = 0;
+            let fluctuation = 0;
+            if (service === 'Events') {
+                baseRate = 20000;
+                fluctuation = Math.floor(Math.random() * 5000);
+            } else if (service === 'Photography') {
+                baseRate = 12000;
+                fluctuation = Math.floor(Math.random() * 3000);
+            } else if (service === 'Catering') {
+                baseRate = 15000;
+                fluctuation = Math.floor(Math.random() * 4000);
+            } else {
+                return 0;
+            }
+            return baseRate + fluctuation;
+        }
+
+        // --- SESSION CHECK (Mocking for standalone file) ---
+        async function checkSession() {
+            try {
+                const response = await fetch('user_api.php?action=check_session');
+                const text = await response.text();
+                if (!response.ok) throw new Error(`HTTP ${response.status}: ${text.slice(0, 160)}`);
+                let result; try { result = JSON.parse(text); } catch (e) { throw new Error(`Invalid JSON from check_session: ${text.slice(0, 200)}`); }
+                if (!result.success) {
+                    sessionStorage.setItem('redirectUrl', 'rough.html');
+                    alert('Please log in to access your dashboard.');
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Session check error:', error);
+                const alertContainer = document.getElementById('profileErrorAlert');
+                if (alertContainer) {
+                    alertContainer.classList.remove('d-none');
+                    alertContainer.textContent = String(error.message || error);
+                }
+            }
+        }
+
+        // --- DYNAMIC PROFILE LOAD (MOCKING DATABASE/LOGIN FETCH) ---
+        async function loadProfileData() {
+            try {
+                const resp = await fetch('user_api.php?action=get_user_data');
+                const text = await resp.text();
+                if (!resp.ok) { throw new Error(`HTTP ${resp.status}: ${text.slice(0, 160)}`); }
+                let result; try { result = JSON.parse(text); } catch (e) { throw new Error(`Invalid JSON from get_user_data: ${text.slice(0, 200)}`); }
+                if (result.success) {
+                    const userData = result.user;
+                    // Populate Profile Section
+                    document.getElementById('name').value = userData.name || '';
+                    document.getElementById('username').value = userData.username || '';
+                    document.getElementById('email').value = userData.email || '';
+                    document.getElementById('phone').value = userData.phone || '';
+                    document.getElementById('address').value = userData.address || '';
+                    
+                    // Populate Navbar
+                    const photoUrl = userData.photo_url || 'https://via.placeholder.com/150';
+                    document.getElementById('profilePhotoDisplay').src = photoUrl;
+                    document.getElementById('navProfilePhoto').src = photoUrl;
+                    document.getElementById('navUserName').textContent = userData.name ? userData.name.split(' ')[0] : 'User';
+                    window.userContactPhone = userData.phone || '';
+                } else {
+                    console.error("Failed to load user data:", result.message);
+                    fallbackToMockProfile(result.message || 'Failed to load profile data.'); 
+                }
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                fallbackToMockProfile(String(error.message || error));
+            }
+        }
+
+        function fallbackToMockProfile(errorMessage) {
+             if (errorMessage) {
+                 const alertContainer = document.getElementById('profileErrorAlert');
+                 if (alertContainer) {
+                     alertContainer.classList.remove('d-none');
+                     alertContainer.textContent = errorMessage;
+                 } else {
+                     alert(errorMessage);
+                 }
+             }
+        }
+
+        async function saveProfileData(e) {
+            e.preventDefault();
+            try {
+                const form = document.getElementById('profileForm');
+                const data = new URLSearchParams();
+                data.append('name', document.getElementById('name').value.trim());
+                data.append('username', document.getElementById('username').value.trim());
+                data.append('email', document.getElementById('email').value.trim());
+                data.append('phone', document.getElementById('phone').value.trim());
+                data.append('address', document.getElementById('address').value.trim());
+                const resp = await fetch('user_api.php?action=update_profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: data
+                });
+                const text = await resp.text();
+                let result; try { result = JSON.parse(text); } catch { throw new Error('Invalid server response: ' + text); }
+                if (!resp.ok || !result.success) {
+                    throw new Error(result?.message || 'Profile update failed');
+                }
+                notifications.unshift({ message: `Profile updated successfully!`, type: 'primary', isNew: true, timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) });
+                loadNotifications();
+                await loadProfileData();
+                alert('Profile updated successfully!');
+            } catch (err) {
+                console.error('Profile update error:', err);
+                alert('Failed to update profile. Please try again.');
+            }
+        }
+
+        document.getElementById('photoUpload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newPhotoUrl = e.target.result;
+                    document.getElementById('profilePhotoDisplay').src = newPhotoUrl;
+                    document.getElementById('navProfilePhoto').src = newPhotoUrl;
+                    saveProfileData({ preventDefault: () => {} }); 
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', saveProfileData);
+
+        // --- Helper to update cost display ---
+        function updateDynamicCostDisplay() {
+            const service = document.getElementById('serviceType').value;
+            if (!service) {
+                document.getElementById('dynamicCost').value = '₹ 0.00';
+                document.getElementById('bookBooking').dataset.cost = 0;
+                return;
+            }
+            const cost = calculateCost(service);
+            document.getElementById('dynamicCost').value = `₹ ${cost.toFixed(2)}`;
+            document.getElementById('bookBooking').dataset.cost = cost;
+        }
+
+        // --- Navigation and Routing ---
+        function resizeCalendar() {
+            if (window.calendar) {
+                window.calendar.render();
+                window.calendar.updateSize();
+            }
+        }
+
+        document.querySelectorAll('.nav-link, .navbar-brand').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const target = link.getAttribute('href');
+                if (target && target.startsWith('#')) {
+                    e.preventDefault();
+                    // Handle section visibility
+                    document.querySelectorAll('main > div').forEach(section => section.style.display = 'none');
+                    document.querySelector(target).style.display = 'block';
+                    
+                    // Handle active state for sidebar
+                    document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+                    const sidebarLink = document.querySelector(`.sidebar .nav-link[href="${target}"]`) || link;
+                    if (sidebarLink) {
+                        sidebarLink.classList.add('active');
+                    }
+
+                    // Load content based on target
+                    if (target === '#dashboard') {
+                        loadDashboard();
+                        setTimeout(resizeCalendar, 100); 
+                    }
+                    if (target === '#bookings') loadBookings();
+                    if (target === '#notifications') loadNotifications();
+                    if (target === '#profile') loadProfileData();
+                    if (target === '#services') {
+                        renderServiceTrendChart();
+                        document.getElementById('serviceSearch').value = ''; 
+                        renderServiceCards();
+                    }
+                }
+            });
+        });
+
+        // --- jQuery-dependent code ---
+        function initializeJQueryCode() {
+            if (typeof jQuery === 'undefined' || typeof jQuery.fn.DataTable === 'undefined') {
+                console.warn('jQuery or DataTables not loaded. Retrying in 500ms...');
+                setTimeout(initializeJQueryCode, 500);
+                return;
+            }
+
+            // Initialize DataTables
+            if (jQuery.fn.DataTable.isDataTable('#recentBookingsTable')) {
+                jQuery('#recentBookingsTable').DataTable().destroy();
+            }
+            recentBookingsTable = jQuery('#recentBookingsTable').DataTable({
+                paging: false, searching: false, info: false, ordering: false, dom: 'Bfrtip',
+                buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+            });
+
+            if (jQuery.fn.DataTable.isDataTable('#bookingsTable')) {
+                jQuery('#bookingsTable').DataTable().destroy();
+            }
+            bookingsTable = jQuery('#bookingsTable').DataTable();
+            
+            // DARK MODE: Apply persistence to tables
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                jQuery('#recentBookingsTable, #bookingsTable').addClass('table-dark');
+            }
+
+
+            const tableContainers = '#bookingsTable, #recentBookingsTable';
+            
+            // View Details Handler
+            jQuery(tableContainers).on('click', 'button.viewDetails', function(e) {
+                e.preventDefault();
+                const id = parseInt(jQuery(this).data('id'));
+                const booking = bookings.find(b => b.id === id);
+                if (booking) {
+                    document.getElementById('detailsContent').innerHTML = `
+                        <strong>ID:</strong> ${booking.id}<br>
+                        <strong>Event:</strong> ${booking.event_type}<br>
+                        <strong>Date:</strong> ${booking.booking_date}<br>
+                        <strong>Status:</strong> ${booking.status}`;
+                    new bootstrap.Modal(document.getElementById('viewDetailsModal')).show();
+                }
+            });
+
+            // Edit Booking Handler
+            jQuery(tableContainers).on('click', 'button.editBooking', function(e) {
+                e.preventDefault();
+                const id = parseInt(jQuery(this).data('id'));
+                const booking = bookings.find(b => b.id === id);
+                if (booking) {
+                    document.getElementById('bookingModalTitle').textContent = `Edit ${booking.service_name} Booking`;
+                    document.getElementById('serviceType').value = booking.service_name;
+                    document.getElementById('bookingId').value = id;
+                    updateEventOptions(booking.service_name);
+                    document.getElementById('eventName').value = booking.event_type;
+                    document.getElementById('eventDate').value = booking.booking_date;
+                    document.getElementById('location').value = booking.location;
+                    document.getElementById('contactPhone').value = window.userContactPhone || '';
+                    
+                    document.getElementById('dynamicCost').value = `₹ ${booking.cost.toFixed(2)}`;
+                    document.getElementById('bookBooking').dataset.cost = booking.cost;
+
+                    document.getElementById('bookBooking').textContent = 'Update';
+                    document.getElementById('eventDate').min = getTodayDateString();
+                    new bootstrap.Modal(document.getElementById('addBookingModal')).show();
+                }
+            });
+            
+            // Cancel Booking Handler (dynamic API)
+            jQuery(document).on('click', 'button.cancelBooking', async function(e) {
+                e.preventDefault();
+                const id = parseInt(jQuery(this).data('id'));
+                const booking = bookings.find(b => b.id === id);
+                if (!booking) return;
+                if (booking.status === 'Cancelled') return;
+                if (!confirm('Are you sure you want to cancel this booking?')) return;
+                try {
+                    const params = new URLSearchParams();
+                    params.append('id', String(id));
+                    const resp = await fetch('partner_api.php?action=cancel_booking', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params });
+                    const text = await resp.text();
+                    let result; try { result = JSON.parse(text); } catch { throw new Error('Invalid server response: ' + text); }
+                    if (!resp.ok || !result.success) throw new Error(result?.message || 'Cancellation failed');
+                    notifications.unshift({ message: `Booking for ${booking.event_type} cancelled.`, type: 'danger', isNew: true, timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) });
+                    await loadBookingsData();
+                    alert('Booking cancelled.');
+                } catch (err) {
+                    console.error('Cancel booking error:', err);
+                    alert('Failed to cancel booking.');
+                }
+            });
+
+            // Delete Booking Handler (dynamic API; requires Cancelled status)
+            jQuery(document).on('click', 'button.deleteBooking', async function(e) {
+                e.preventDefault();
+                const id = parseInt(jQuery(this).data('id'));
+                const booking = bookings.find(b => b.id === id);
+                if (!booking) return;
+                if (!booking.status.includes('Cancelled')) { alert('Please cancel the booking first.'); return; }
+                if (!confirm('Are you sure you want to permanently delete this booking? This action cannot be undone.')) return;
+                try {
+                    const params = new URLSearchParams();
+                    params.append('id', String(id));
+                    const resp = await fetch('partner_api.php?action=delete_booking', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params });
+                    const text = await resp.text();
+                    let result; try { result = JSON.parse(text); } catch { throw new Error('Invalid server response: ' + text); }
+                    if (!resp.ok || !result.success) throw new Error(result?.message || 'Deletion failed');
+                    notifications.unshift({ message: `Booking for ${booking.event_type} deleted.`, type: 'danger', isNew: true, timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) });
+                    await loadBookingsData();
+                    alert('Booking deleted!');
+                } catch (err) {
+                    console.error('Delete booking error:', err);
+                    alert('Failed to delete booking.');
+                }
+            });
+
+            // DARK MODE: Toggle Logic
+            document.getElementById('darkModeToggle').addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                jQuery('#recentBookingsTable, #bookingsTable').toggleClass('table-dark');
+                localStorage.setItem('darkMode', document.body.classList.contains('dark-mode') ? 'enabled' : 'disabled');
+            });
+
+            // DARK MODE: Load preference
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+            }
+
+            document.getElementById('eventDate').min = getTodayDateString();
+            loadProfileData(); // Load profile immediately
+            loadBookingsData();
+            loadNotifications();
+
+            document.getElementById('eventName').addEventListener('change', updateDynamicCostDisplay);
+        }
+
+        // --- FullCalendar Initialization ---
+        function initializeCalendar() {
+            if (typeof FullCalendar === 'undefined') {
+                setTimeout(initializeCalendar, 500);
+                return;
+            }
+            var calendarEl = document.getElementById('calendar');
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                editable: false, 
+                events: [],
+                eventClick: function(info) {
+                    const booking = bookings.find(b => b.id === info.event.extendedProps.bookingId);
+                    if (booking) {
+                        document.getElementById('detailsContent').innerHTML = `
+                        <strong>Event:</strong> ${booking.event_type}<br>
+                        <strong>Service:</strong> ${booking.service_name}<br>
+                        <strong>Date:</strong> ${booking.booking_date}<br>
+                        <strong>Status:</strong> ${booking.status}`;
+                        new bootstrap.Modal(document.getElementById('viewDetailsModal')).show();
+                    }
+                }
+            });
+            calendar.render();
+            window.calendar = calendar;
+        }
+
+        // Execute initialization after DOM is loaded
+        window.addEventListener('load', () => {
+            checkSession();
+            initializeJQueryCode();
+            initializeCalendar();
+        });
+
+
+        // --- AJAX Data Loading and Rendering (Mock) ---
+        async function loadBookingsData() {
+            try {
+                const resp = await fetch('user_api.php?action=get_bookings');
+                const text = await resp.text();
+                if (!resp.ok) { throw new Error(`HTTP ${resp.status}: ${text.slice(0, 160)}`); }
+                let data; try { data = JSON.parse(text); } catch (e) { throw new Error(`Invalid JSON from get_bookings: ${text.slice(0, 200)}`); }
+                if (!data.success) { throw new Error(data.message || 'Failed to load bookings'); }
+
+                const alertContainer = document.getElementById('bookingsErrorAlert');
+                if (alertContainer) {
+                    alertContainer.classList.add('d-none');
+                    alertContainer.textContent = '';
+                }
+
+                bookings = (data.bookings || []).map(b => ({
+                    id: b.id,
+                    event_type: b.event_type,
+                    booking_date: b.booking_date,
+                    service_name: b.service_name,
+                    location: b.location,
+                    status: b.status || 'Pending',
+                    cost: typeof b.cost === 'number' ? b.cost : parseFloat(b.cost || 0)
+                }));
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                const alertContainer = document.getElementById('bookingsErrorAlert');
+                if (alertContainer) {
+                    alertContainer.classList.remove('d-none');
+                    alertContainer.textContent = String(error.message || error);
+                }
+                bookings = [];
+            }
+            loadDashboard();
+            loadBookings();
+            updateCalendar();
+        }
+
+        // --- Partner Routing Logic Placeholder ---
+        function sendDetailsToPartner(booking) {
+            let partnerType = '';
+            if (booking.service_name === 'Events') {
+                partnerType = 'Event Management';
+            } else if (booking.service_name === 'Photography') {
+                partnerType = 'Photographer';
+            } else if (booking.service_name === 'Catering') {
+                partnerType = 'Catering Service';
+            }
+            
+            console.info(`[Partner Routing] Sending new booking ID ${booking.id} to the dedicated ${partnerType} partner team.`);
+            showNotification(`New booking details sent to ${partnerType} partner.`, 'info', true);
+        }
+
+        // --- Booking Modals and Logic (Mock) ---
+        document.querySelectorAll('.bookService').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const service = btn.dataset.service;
+                document.getElementById('bookingModalTitle').textContent = `Book ${service}`;
+                document.getElementById('serviceType').value = service;
+                document.getElementById('bookingId').value = '';
+                updateEventOptions(service);
+                document.getElementById('eventName').value = '';
+                document.getElementById('eventDate').value = getTodayDateString();
+                document.getElementById('location').value = '';
+                document.getElementById('contactPhone').value = window.userContactPhone || '';
+                updateDynamicCostDisplay();
+                document.getElementById('eventDate').min = getTodayDateString();
+                document.getElementById('bookBooking').textContent = 'Book'; 
+                new bootstrap.Modal(document.getElementById('addBookingModal')).show();
+            });
+        });
+
+
+        function updateEventOptions(service) {
+            const eventSelect = document.getElementById('eventName');
+            eventSelect.innerHTML = '<option value="">Select Event Type</option>';
+            let options = [];
+            if (service === 'Events') {
+                options = ['Birthdays', 'Family Functions', 'Re-release', 'Wedding', 'Engagement', 'Corporate Events'];
+            } else if (service === 'Photography') {
+                options = ['Pre-wedding Shoot', 'Wedding Shoot', 'Post-wedding Shoot', 'Baby Shower Shoot', 'Self Portraits', 'Maternity Shoot', 'Professional Portraits'];
+            } else if (service === 'Catering') {
+                options = ['Wedding Buffets', 'Plated Meal', 'Food Stall', 'Cocktail Reception', 'Live Counters', 'Small Gathering Catering'];
+            }
+            options.forEach(opt => {
+                const option = document.createElement('option');
+                option.value = opt;
+                option.textContent = opt;
+                eventSelect.appendChild(option);
+            });
+        }
+
+        document.getElementById('bookBooking').addEventListener('click', async () => {
+            const bookingButton = document.getElementById('bookBooking');
+            const bookingId = document.getElementById('bookingId').value;
+            const eventName = document.getElementById('eventName').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const serviceType = document.getElementById('serviceType').value;
+            const location = document.getElementById('location').value;
+            const cost = parseFloat(bookingButton.dataset.cost);
+            const contactPhone = document.getElementById('contactPhone').value || (window.userContactPhone || '');
+
+            // Validation checks
+            if (eventDate < getTodayDateString()) {
+                alert('Booking date must be today or a future date.');
+                return;
+            }
+            if (!(eventName && eventDate && serviceType && location && !isNaN(cost) && cost > 0)) {
+                alert('Please fill all required fields and ensure cost is calculated.');
+                return;
+            }
+
+            try {
+                const isUpdate = !!bookingId;
+                const url = isUpdate ? 'partner_api.php?action=update_booking' : 'partner_api.php?action=book_service';
+                const params = new URLSearchParams();
+                if (isUpdate) params.append('id', bookingId);
+                params.append('event', eventName);
+                params.append('date', eventDate);
+                params.append('service', serviceType);
+                params.append('location', location);
+                params.append('cost', String(cost));
+                params.append('contact_phone', contactPhone);
+
+                const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params });
+                const text = await resp.text();
+                let result;
+                try { result = JSON.parse(text); } catch { throw new Error('Invalid server response: ' + text); }
+                if (!resp.ok || !result.success) {
+                    throw new Error(result?.message || 'Request failed');
+                }
+
+                const newId = isUpdate ? parseInt(bookingId) : parseInt(result.id);
+                bootstrap.Modal.getInstance(document.getElementById('addBookingModal')).hide();
+                showNotification(`Booking for ${eventName} ${isUpdate ? 'updated' : 'saved'} successfully! Booking ID: ${newId}`, 'success', true);
+                await loadBookingsData();
+                if (!isUpdate) {
+                    sendDetailsToPartner({ id: newId, service_name: serviceType, event_type: eventName, booking_date: eventDate });
+                }
+            } catch (e) {
+                console.error('Booking request failed:', e);
+                alert('Failed to save booking. Please try again.');
+            }
+        });
+
+        // --- Notification Display Function ---
+        function showNotification(message, type = 'primary', isNew = true) {
+            const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true });
+            notifications.unshift({ message, type, isNew, timestamp }); 
+            loadNotifications();
+        }
+
+        // --- Data Rendering Functions ---
+        function getStatusBadge(status) {
+            let color = 'secondary';
+            if (status.includes('Confirmed')) color = 'success';
+            else if (status.includes('Pending')) color = 'warning';
+            else if (status.includes('Cancelled')) color = 'danger';
+            return `<span class="badge bg-${color}">${status}</span>`;
+        }
+
+        function loadDashboard() {
+            const today = getTodayDateString();
+            
+            if (typeof recentBookingsTable === 'undefined') {
+                setTimeout(loadDashboard, 100);
+                return;
+            }
+
+            recentBookingsTable.clear().draw();
+            const presentAndUpcomingBookings = bookings.filter(b => 
+                b.booking_date >= today && !b.status.includes('Cancelled')
+            ).sort((a, b) => a.booking_date.localeCompare(b.booking_date)); 
+            
+            presentAndUpcomingBookings.slice(0, 5).forEach(booking => { 
+                const statusBadge = getStatusBadge(booking.status);
+                const actions = `
+                    <div class="action-cell">
+                        <button class="btn btn-sm btn-info viewDetails" data-id="${booking.id}"><i class="bi bi-eye"></i> View</button>
+                        ${booking.status !== 'Confirmed' ? 
+                            `<button class="btn btn-sm btn-danger cancelBooking" data-id="${booking.id}"><i class="bi bi-x-circle"></i> Cancel</button>` :
+                            `<button class="btn btn-sm btn-success" disabled>Confirmed</button>`
+                        }
+                    </div>
+                `;
+                recentBookingsTable.row.add([
+                    booking.event_type,
+                    booking.booking_date,
+                    booking.service_name,
+                    statusBadge,
+                    actions
+                ]).draw(false);
+            });
+            document.getElementById('totalBookings').textContent = bookings.length;
+            document.getElementById('eventsCount').textContent = bookings.filter(b => b.service_name === 'Events').length;
+            document.getElementById('caterers').textContent = bookings.filter(b => b.service_name === 'Catering').length;
+            document.getElementById('photographers').textContent = bookings.filter(b => b.service_name === 'Photography').length;
+            renderServiceTrendChart();
+        }
+
+        function loadBookings() {
+            if (typeof bookingsTable === 'undefined') {
+                setTimeout(loadBookings, 100);
+                return;
+            }
+            
+            bookingsTable.clear().draw();
+            bookings.forEach(booking => {
+                const statusBadge = getStatusBadge(booking.status);
+                let actions = `<div class="action-cell">
+                    <button class="btn btn-sm btn-info viewDetails" data-id="${booking.id}"><i class="bi bi-eye"></i></button>`;
+                
+                if (booking.status.includes('Cancelled')) {
+                    actions += `<button class="btn btn-sm btn-dark deleteBooking" data-id="${booking.id}"><i class="bi bi-trash"></i> Delete</button>`;
+                } else {
+                    actions += `<button class="btn btn-sm btn-warning editBooking" data-id="${booking.id}"><i class="bi bi-pencil"></i> Edit</button>`;
+                    actions += `<button class="btn btn-sm btn-danger cancelBooking" data-id="${booking.id}"><i class="bi bi-x-circle"></i> Cancel</button>`;
+                }
+                actions += `</div>`;
+                bookingsTable.row.add([
+                    booking.id,
+                    booking.event_type,
+                    booking.booking_date,
+                    booking.service_name,
+                    booking.location,
+                    statusBadge,
+                    `₹${booking.cost.toFixed(0)}`,
+                    actions
+                ]).draw(false);
+            });
+        }
+
+        function updateCalendar() {
+            if (!window.calendar) return;
+
+            window.calendar.removeAllEvents();
+            bookings.forEach(booking => {
+                if (!booking.status.includes('Cancelled')) {
+                    window.calendar.addEvent({
+                        title: `${booking.service_name}: ${booking.event_type}`,
+                        start: booking.booking_date,
+                        extendedProps: {
+                            bookingId: booking.id
+                        },
+                        color: booking.service_name === 'Events' ? '#0d6efd' : booking.service_name === 'Catering' ? '#198754' : '#0dcaf0'
+                    });
+                }
+            });
+        }
+
+        function renderServiceTrendChart() {
+            if (typeof Chart === 'undefined') {
+                setTimeout(renderServiceTrendChart, 100);
+                return;
+            }
+            const serviceCounts = bookings.reduce((acc, booking) => { 
+                acc[booking.service_name] = (acc[booking.service_name] || 0) + 1; 
+                return acc; 
+            }, {});
+            const labels = ['Events', 'Photography', 'Catering'];
+            const data = labels.map(service => serviceCounts[service] || 0);
+            const ctx = document.getElementById('serviceTrendChart').getContext('2d');
+            if (serviceTrendChart) { 
+                serviceTrendChart.destroy(); 
+            }
+            serviceTrendChart = new Chart(ctx, {
+                type: 'bar',
+                data: { 
+                    labels: labels,
+                    datasets: [{
+                        label: 'Total Bookings by Service',
+                        data: data,
+                        backgroundColor: ['rgba(13, 110, 253, 0.5)', 'rgba(25, 135, 84, 0.5)', 'rgba(13, 202, 240, 0.5)'],
+                        borderColor: ['#0d6efd', '#198754', '#0dcaf0'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { 
+                        y: { 
+                            beginAtZero: true, 
+                            title: { display: true, text: 'Number of Bookings' }, 
+                            ticks: { precision: 0 } 
+                        } 
+                    }
+                }
+            });
+        }
+
+        function renderServiceCards(query = '') {
+            const servicesListContainer = document.getElementById('servicesList');
+            const defaultCards = servicesListContainer.querySelectorAll('.default-service-card');
+            
+            servicesListContainer.querySelectorAll('.search-result-card').forEach(card => card.remove());
+
+            if (!query) {
+                defaultCards.forEach(card => card.style.display = 'block');
+                return;
+            }
+
+            defaultCards.forEach(card => card.style.display = 'none');
+
+            query = query.toLowerCase();
+            const filtered = bookings.filter(b => 
+                b.service_name.toLowerCase().includes(query) || 
+                b.event_type.toLowerCase().includes(query) ||
+                b.location.toLowerCase().includes(query)
+            );
+            
+            if (filtered.length === 0) {
+                const noResults = document.createElement('div');
+                noResults.className = 'col-12 search-result-card';
+                noResults.innerHTML = '<div class="alert alert-warning">No booked services match your search query. Try booking a new service!</div>';
+                servicesListContainer.appendChild(noResults);
+                return;
+            }
+            
+            filtered.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'col-md-4 mb-3 search-result-card';
+                serviceCard.innerHTML = `
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">${service.event_type} (${service.service_name})</h5>
+                            <p class="card-text">Date: ${service.booking_date}, Location: ${service.location}</p>
+                            <p class="card-text text-success">Cost: ₹${service.cost.toFixed(0)}</p>
+                            ${getStatusBadge(service.status)}
+                            <button class="btn btn-sm btn-info viewDetails mt-2" data-id="${service.id}"><i class="bi bi-eye"></i> Details</button>
+                        </div>
+                    </div>
+                `;
+                servicesListContainer.appendChild(serviceCard);
+            });
+        }
+
+        // --- Notification Logic ---
+        function loadNotifications() {
+            const list = document.getElementById('notificationsList');
+            list.innerHTML = '';
+            let newCount = notifications.filter(n => n.isNew).length;
+            notifications.forEach((note, index) => {
+                const isNew = note.isNew;
+                const statusText = isNew ? (note.type === 'primary' ? 'New' : note.type === 'warning' ? 'Updated' : 'Action') : 'Read';
+                list.insertAdjacentHTML('beforeend', `<li class="list-group-item d-flex justify-content-between align-items-center ${isNew ? 'list-group-item-primary' : ''} mark-as-read" data-index="${index}">${note.message}<span class="badge bg-${isNew ? note.type : 'secondary'} rounded-pill">${statusText}</span></li>`);
+            });
+            document.getElementById('notificationCount').textContent = newCount > 0 ? newCount : '';
+        }
+
+        document.getElementById('notificationsList').addEventListener('click', (e) => {
+            const target = e.target.closest('.mark-as-read');
+            if (target) {
+                const index = target.dataset.index;
+                if (notifications[index] && notifications[index].isNew) {
+                    notifications[index].isNew = false;
+                    loadNotifications(); 
+                }
+            }
+        });
+
+        // --- General Action Handlers ---
+        const handleLocalStatusUpdate = (id, newStatus, type, message) => {
+            const booking = bookings.find(b => b.id === id);
+            if (booking) {
+                booking.status = newStatus;
+                notifications.unshift({ message: message, type: type, isNew: true, timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true }) });
+                loadDashboard();
+                loadBookings();
+                loadNotifications();
+                updateCalendar();
+                alert(message);
+            }
+        };
+
+        document.getElementById('statusFilter').addEventListener('change', () => {
+            const filter = document.getElementById('statusFilter').value;
+            bookingsTable.column(5).search(filter ? `^${filter}$` : '', true, false).draw();
+        });
+
+        // --- Debounced Service Search ---
+        let searchTimeout;
+        document.getElementById('serviceSearch').addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                renderServiceCards(e.target.value);
+            }, 300);
+        });
+    </script>
+</body>
+</html>
